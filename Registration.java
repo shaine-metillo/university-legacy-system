@@ -2,10 +2,10 @@ import java.util.List;
 import java.util.Scanner;
 
 public class Registration {
-    public static List<UniversityEntityOperations> database;
+    public static List<Database> database;
     public static Scanner scanner = new Scanner(System.in);
 
-    public Registration(List<UniversityEntityOperations> database, Scanner scanner) {
+    public Registration(List<Database> database, Scanner scanner) {
         Registration.database = database;
         Registration.scanner = scanner;
     }
@@ -30,7 +30,7 @@ public class Registration {
             id = scanner.nextLine().trim();
     
             isDuplicateId = false;
-            for (UniversityEntityOperations entity : database) {
+            for (Database entity : database) {
                 if (entity.getId().equalsIgnoreCase(id)) {
                 isDuplicateId = true;
                 System.out.println("ID already exists. Try again.");
