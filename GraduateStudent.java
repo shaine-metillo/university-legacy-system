@@ -49,6 +49,11 @@ public class GraduateStudent extends Student {
 
     @Override
     public double calculateTuitionOrStipend() {
+		if (totalUnits <= 0) {
+			System.out.println("[ERROR] No units to pay for.");
+			return 0.0;
+		}
+		
         balance = getInitial() - researchGrant - total;
         if (balance <= 0) {
             System.out.println("Fully Paid");
