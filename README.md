@@ -9,3 +9,4 @@ Course                       --- courses and units
 CourseEnrollmentManager      --- manages course enrollment (i.e, prevents students enrolling in same courses)
 
 NOTE: the prior hardcoded "students" have been removed due to incompatibility, please input students first
+NOTE: branch modified-interface is the one without the fat interface
