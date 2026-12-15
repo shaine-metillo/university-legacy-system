@@ -23,11 +23,6 @@ public class Student implements UniversityEntityOperations {
 	}
 
 	@Override
-	public double getInitial() {
-		return initialTuition;
-	}
-
-	@Override
 	public void registerToSystem() {
 		System.out.println("[REG] " + fullName + " (" + id + ") registered.");
 	}
@@ -77,12 +72,26 @@ public class Student implements UniversityEntityOperations {
 	}
 
 	@Override
+	public double getInitial() {
+		return initialTuition;
+	}
+
+	@Override
 	public double calculateTuitionOrStipend() {
+		if (totalUnits <= 0) {
+			System.out.println("[ERROR] No units to pay for.");
+			return 0.0;
+		}
 		return balance;
 	}
 
 	@Override
 	public void processPayment(double amount) {
+		if (totalUnits <= 0) {
+			System.out.println("[ERROR] No units to pay for.");
+			return;
+		}
+		
 		if (amount <= 0) {
 			System.out.println("[ERROR] Invalid payment amount.");
 			return;
