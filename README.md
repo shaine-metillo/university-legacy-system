@@ -3,3 +3,5 @@ UniversityEntityOperations   --- contains the methods
 Student                      --- parent class of RegularUndergrad, GradStudent, InternationalExchangeStudent, TeachingAssistant, and External Audtior
 Course                       --- courses and units
 CourseEnrollmentManager      --- manages course enrollment (i.e, prevents students enrolling in same courses)
+
+NOTE: the prior hardcoded "students" have been removed due to incompatibility, please input students first
