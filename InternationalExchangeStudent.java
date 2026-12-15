@@ -54,6 +54,11 @@ public class InternationalExchangeStudent extends Student {
 
     @Override
     public double calculateTuitionOrStipend() {
+		if (totalUnits <= 0) {
+			System.out.println("[ERROR] No units to pay for.");
+			return 0.0;
+		}
+		
         balance = getInitial() - foreignStipend - total;
         if (balance <= 0) {
             System.out.println("Fully Paid");
@@ -74,6 +79,11 @@ public class InternationalExchangeStudent extends Student {
 
     @Override
     public void processPayment(double amount) {
+		if (totalUnits <= 0) {
+			System.out.println("[ERROR] No units to pay for.");
+			return;
+		}
+		
         if (amount <= 0) {
             System.out.println("[ERROR] Invalid payment amount.");
             return;
