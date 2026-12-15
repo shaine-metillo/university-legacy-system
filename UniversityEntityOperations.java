@@ -10,4 +10,5 @@ public interface UniversityEntityOperations {
     void approveClearance();
     void displayInfo();
     String getId();
+    int getUnits();
 }
