@@ -1,6 +1,6 @@
 import java.util.ArrayList;
 
-public class Student implements UniversityEntityOperations {
+public class Student implements Database, EnrollDrop, Payments, Record {
 	protected String id;
 	protected String fullName;
 	protected ArrayList<Course> courses = new ArrayList<>();
@@ -10,7 +10,6 @@ public class Student implements UniversityEntityOperations {
 	protected boolean cleared = false;
 	protected double initialTuition = 0.0;
 	protected double total = 0.0;
-
 	protected CourseEnrollmentManager enrollmentManager = new CourseEnrollmentManager();
 
 	public Student(String id, String fullName) {
@@ -20,6 +19,15 @@ public class Student implements UniversityEntityOperations {
 
 	public String getId() {
 		return id;
+	}
+
+	public int getUnits() {
+		return totalUnits;
+	}
+
+	@Override
+	public double getInitial() {
+		return initialTuition;
 	}
 
 	@Override
@@ -65,15 +73,12 @@ public class Student implements UniversityEntityOperations {
 				courses.remove(i);
 				totalUnits -= temp.units;
 				calculateTuitionOrStipend();
+				System.out.println("[DROP] Removed " + courseCode + " from " + fullName);
 				return;
 			}
-            System.out.println("[WARN] Course not found.");
 		}
-	}
-
-	@Override
-	public double getInitial() {
-		return initialTuition;
+		System.out.println("[WARN] Course not found.");
+		return;
 	}
 
 	@Override
@@ -91,7 +96,7 @@ public class Student implements UniversityEntityOperations {
 			System.out.println("[ERROR] No units to pay for.");
 			return;
 		}
-		
+
 		if (amount <= 0) {
 			System.out.println("[ERROR] Invalid payment amount.");
 			return;
