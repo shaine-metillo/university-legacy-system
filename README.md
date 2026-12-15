@@ -1,0 +1,5 @@
+UniversityLegacySystem       --- the "main" of the program, contains the menu
+UniversityEntityOperations   --- contains the methods
+Student                      --- parent class of RegularUndergrad, GradStudent, InternationalExchangeStudent, TeachingAssistant, and External Audtior
+Course                       --- courses and units
+CourseEnrollmentManager      --- manages course enrollment (i.e, prevents students enrolling in same courses)
