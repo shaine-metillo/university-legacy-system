@@ -41,6 +41,11 @@ public class UniversityLegacySystem {
             switch (choice) {
 
                 case "1": // LIST ALL REGISTERED RECORDS
+                    if(database.size() <= 0) {
+                        System.out.print("[INFO] No registered records found.");
+                        break;
+                    }
+                    
                     for (int i = 0; i < database.size(); i++) {
                         UniversityEntityOperations entity = database.get(i);
 
